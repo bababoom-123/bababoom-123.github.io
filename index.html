@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #111; /* Тёмный фон для контраста (в игре будет прозрачный) */
+    overflow: hidden;
+  }
+
+  /* Снег — точки */
+  .snow {
+    position: fixed;
+    top: -10vh;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255,255,255,0.9);
+    pointer-events: none;
+    z-index: 1;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  
+  @keyframes fall {
+    0% { transform: translateY(0); opacity: 0.9; }
+    100% { transform: translateY(120vh); opacity: 0.2; }
+  }
+
+  /* Сугробы */
+  .snowdrift {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: radial-gradient(ellipse at 50% 100%, #ffffff 0%, #e0f0ff 55%, transparent 75%);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.95;
+  }
+  .snowdrift::before,
+  .snowdrift::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    background: #ffffff;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 0 25px rgba(255,255,255,0.9);
+  }
+  .snowdrift::before {
+    left: 0;
+    width: 45%;
+    height: 90px;
+  }
+  .snowdrift::after {
+    right: 0;
+    width: 45%;
+    height: 80px;
+  }
+
+  /* Снеговик (чистый, без шарфа и шапки) */
+  .snowman {
+    position: fixed;
+    right: 60px;
+    bottom: 50px;
+    width: 100px;
+    height: 160px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .snowman .head {
+    position: absolute;
+    top: 0; left: 30px;
+    width: 40px; height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: inset -5px -5px 0 #d0e8ff, 0 0 10px rgba(255,255,255,0.8);
+  }
+  .snowman .body1 {
+    position: absolute;
+    top: 35px; left: 20px;
+    width: 60px; height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: inset -6px -6px 0 #d0e8ff, 0 0 10px rgba(255,255,255,0.8);
+  }
+  .snowman .body2 {
+    position: absolute;
+    top: 85px; left: 10px;
+    width: 80px; height: 80px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: inset -8px -8px 0 #d0e8ff, 0 0 15px rgba(255,255,255,0.9);
+  }
+  .snowman .eye {
+    position: absolute;
+    top: 12px;
+    width: 6px; height: 6px;
+    background: #000;
+    border-radius: 50%;
+  }
+  .snowman .eye.left { left: 10px; }
+  .snowman .eye.right { right: 10px; }
+  .snowman .nose {
+    position: absolute;
+    top: 18px; left: 17px;
+    width: 0; height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 12px solid orangered;
+    transform: rotate(30deg);
+  }
+  .snowman .buttons {
+    position: absolute;
+    top: 55px; left: 45px;
+    width: 8px; height: 8px;
+    background: #333;
+    border-radius: 50%;
+    box-shadow: 0 15px 0 #333, 0 30px 0 #333;
+  }
+  
+  /* Кнопка Telegram */
+  .tg-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 24px;
+    border: 2px solid #229ED9;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    background-color: rgba(0,0,0,0.5);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .tg-btn:hover {
+    background-color: #229ED9;
+  }
+</style>
+</head>
+<body>
+
+<!-- Снег -->
+<div id="snow-container"></div>
+
+<!-- Сугробы -->
+<div class="snowdrift"></div>
+
+<!-- Снеговик -->
+<div class="snowman">
+  <div class="head">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="nose"></div>
+  </div>
+  <div class="body1">
+    <div class="buttons"></div>
+  </div>
+  <div class="body2"></div>
+</div>
+
+<!-- Контент -->
+<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-family: Arial, sans-serif; font-size: 24px; color: #ffffff; z-index: 5;">
+  <div style="text-align: center; padding: 20px; box-sizing: border-box; max-width: 100%; max-height: 100%; overflow: auto;">
+    <h1 style="font-size: 36px; color: #ffffff; margin: 0;">Приятной игры!</h1>
+    <p style="margin-top: 20px;">
+      <a href="https://t.me/PIXELPROJECTCS" target="_blank" class="tg-btn">
+        📢 Наш Telegram-канал
+      </a>
+    </p>
+    <p style="margin-top: 10px; font-size: 16px; color: #cccccc;">
+      <a href="javascript:void(0)" onclick="copyToClipboard('t.me/PIXELPROJECTCS')" style="color: #cccccc; text-decoration: underline; cursor: pointer;">
+        t.me/PIXELPROJECTCS
+      </a>
+    </p>
+  </div>
+</div>
+
+<script>
+// Снег — генерация с отрицательной задержкой (мгновенный старт)
+var snowContainer = document.getElementById('snow-container');
+var snowflakes = 80;
+
+for (var i = 0; i < snowflakes; i++) {
+  var snow = document.createElement('div');
+  snow.className = 'snow';
+  
+  var size = Math.random() * 4 + 2; // от 2 до 6 px
+  snow.style.width = size + 'px';
+  snow.style.height = (size * 1.5) + 'px'; // слегка вытянутые
+  
+  // Случайная позиция по горизонтали
+  snow.style.left = Math.random() * 100 + '%';
+  
+  // Длительность падения (от 4 до 10 секунд)
+  var duration = Math.random() * 6 + 4;
+  
+  // Отрицательная задержка от 0 до -duration
+  // Благодаря этому снежинка сразу появляется в середине своего пути
+  var delay = Math.random() * -duration;
+  
+  snow.style.animationDuration = duration + 's';
+  snow.style.animationDelay = delay + 's';
+  snow.style.opacity = Math.random() * 0.6 + 0.3;
+  
+  snowContainer.appendChild(snow);
+}
+
+// Копирование
+function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function() {
+      alert('Ссылка скопирована: ' + text);
+    }).catch(function(err) {
+      fallbackCopy(text);
+    });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  var textArea = document.createElement('textarea');
+  textArea.value = text;
+  textArea.style.position = 'fixed';
+  textArea.style.opacity = '0';
+  document.body.appendChild(textArea);
+  textArea.select();
+  try {
+    document.execCommand('copy');
+    alert('Ссылка скопирована: ' + text);
+  } catch (err) {
+    alert('Не удалось скопировать. Скопируйте вручную: ' + text);
+  }
+  document.body.removeChild(textArea);
+}
+</script>
+</body>
+</html>
