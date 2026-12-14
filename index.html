@@ -3,10 +3,10 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <style>
-  body {
+  html, body {
     margin: 0;
     padding: 0;
-    background-color: #111; /* Тёмный фон для контраста (в игре будет прозрачный) */
+    background: transparent !important;
     overflow: hidden;
   }
 
@@ -62,7 +62,7 @@
     height: 80px;
   }
 
-  /* Снеговик (чистый, без шарфа и шапки) */
+  /* Снеговик (без шарфа и шапки) */
   .snowman {
     position: fixed;
     right: 60px;
@@ -164,14 +164,14 @@
 <!-- Контент -->
 <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-family: Arial, sans-serif; font-size: 24px; color: #ffffff; z-index: 5;">
   <div style="text-align: center; padding: 20px; box-sizing: border-box; max-width: 100%; max-height: 100%; overflow: auto;">
-    <h1 style="font-size: 36px; color: #ffffff; margin: 0;">Приятной игры!</h1>
+    <h1 style="font-size: 36px; color: #ffffff; margin: 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">Приятной игры!</h1>
     <p style="margin-top: 20px;">
       <a href="https://t.me/PIXELPROJECTCS" target="_blank" class="tg-btn">
         📢 Наш Telegram-канал
       </a>
     </p>
     <p style="margin-top: 10px; font-size: 16px; color: #cccccc;">
-      <a href="javascript:void(0)" onclick="copyToClipboard('t.me/PIXELPROJECTCS')" style="color: #cccccc; text-decoration: underline; cursor: pointer;">
+      <a href="javascript:void(0)" onclick="copyToClipboard('t.me/PIXELPROJECTCS')" style="color: #cccccc; text-decoration: underline; cursor: pointer; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">
         t.me/PIXELPROJECTCS
       </a>
     </p>
@@ -191,15 +191,10 @@ for (var i = 0; i < snowflakes; i++) {
   snow.style.width = size + 'px';
   snow.style.height = (size * 1.5) + 'px'; // слегка вытянутые
   
-  // Случайная позиция по горизонтали
   snow.style.left = Math.random() * 100 + '%';
   
-  // Длительность падения (от 4 до 10 секунд)
-  var duration = Math.random() * 6 + 4;
-  
-  // Отрицательная задержка от 0 до -duration
-  // Благодаря этому снежинка сразу появляется в середине своего пути
-  var delay = Math.random() * -duration;
+  var duration = Math.random() * 6 + 4; // от 4 до 10 секунд
+  var delay = Math.random() * -duration; // отрицательная задержка для мгновенного появления
   
   snow.style.animationDuration = duration + 's';
   snow.style.animationDelay = delay + 's';
