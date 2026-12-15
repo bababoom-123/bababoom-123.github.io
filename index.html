@@ -10,7 +10,7 @@
     overflow: hidden;
   }
 
-  /* Видео-фон */
+  /* Видео-фон (непрозрачное) */
   .bg-video {
     position: fixed;
     top: 0;
@@ -19,7 +19,7 @@
     height: 100%;
     object-fit: cover;
     z-index: 0;
-    opacity: 0.35; /* Затемнение, чтобы текст читался */
+    opacity: 1;
   }
 
   /* Снег — точки */
@@ -39,100 +39,6 @@
   @keyframes fall {
     0% { transform: translateY(0); opacity: 0.9; }
     100% { transform: translateY(120vh); opacity: 0.2; }
-  }
-
-  /* Сугробы */
-  .snowdrift {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 110px;
-    background: radial-gradient(ellipse at 50% 100%, #ffffff 0%, #e0f0ff 55%, transparent 75%);
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.95;
-  }
-  .snowdrift::before,
-  .snowdrift::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    background: #ffffff;
-    border-radius: 50% 50% 0 0;
-    box-shadow: 0 0 25px rgba(255,255,255,0.9);
-  }
-  .snowdrift::before {
-    left: 0;
-    width: 45%;
-    height: 90px;
-  }
-  .snowdrift::after {
-    right: 0;
-    width: 45%;
-    height: 80px;
-  }
-
-  /* Снеговик */
-  .snowman {
-    position: fixed;
-    right: 60px;
-    bottom: 50px;
-    width: 100px;
-    height: 160px;
-    z-index: 3;
-    pointer-events: none;
-  }
-  .snowman .head {
-    position: absolute;
-    top: 0; left: 30px;
-    width: 40px; height: 40px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: inset -5px -5px 0 #d0e8ff, 0 0 10px rgba(255,255,255,0.8);
-  }
-  .snowman .body1 {
-    position: absolute;
-    top: 35px; left: 20px;
-    width: 60px; height: 60px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: inset -6px -6px 0 #d0e8ff, 0 0 10px rgba(255,255,255,0.8);
-  }
-  .snowman .body2 {
-    position: absolute;
-    top: 85px; left: 10px;
-    width: 80px; height: 80px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: inset -8px -8px 0 #d0e8ff, 0 0 15px rgba(255,255,255,0.9);
-  }
-  .snowman .eye {
-    position: absolute;
-    top: 12px;
-    width: 6px; height: 6px;
-    background: #000;
-    border-radius: 50%;
-  }
-  .snowman .eye.left { left: 10px; }
-  .snowman .eye.right { right: 10px; }
-  .snowman .nose {
-    position: absolute;
-    top: 18px; left: 17px;
-    width: 0; height: 0;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-bottom: 12px solid orangered;
-    transform: rotate(30deg);
-  }
-  .snowman .buttons {
-    position: absolute;
-    top: 55px; left: 45px;
-    width: 8px; height: 8px;
-    background: #333;
-    border-radius: 50%;
-    box-shadow: 0 15px 0 #333, 0 30px 0 #333;
   }
   
   /* Кнопка Telegram */
@@ -161,22 +67,6 @@
 
 <!-- Снег -->
 <div id="snow-container"></div>
-
-<!-- Сугробы -->
-<div class="snowdrift"></div>
-
-<!-- Снеговик -->
-<div class="snowman">
-  <div class="head">
-    <div class="eye left"></div>
-    <div class="eye right"></div>
-    <div class="nose"></div>
-  </div>
-  <div class="body1">
-    <div class="buttons"></div>
-  </div>
-  <div class="body2"></div>
-</div>
 
 <!-- Контент -->
 <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-family: Arial, sans-serif; font-size: 24px; color: #ffffff; z-index: 5;">
