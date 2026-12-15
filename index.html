@@ -10,18 +10,6 @@
     overflow: hidden;
   }
 
-  /* Видео-фон (непрозрачное) */
-  .bg-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    opacity: 1;
-  }
-
   /* Снег — точки */
   .snow {
     position: fixed;
@@ -40,7 +28,7 @@
     0% { transform: translateY(0); opacity: 0.9; }
     100% { transform: translateY(120vh); opacity: 0.2; }
   }
-  
+
   /* Кнопка Telegram */
   .tg-btn {
     color: #ffffff;
@@ -56,14 +44,23 @@
   .tg-btn:hover {
     background-color: #229ED9;
   }
+
+  /* Минималистичный таймер */
+  .ny-timer {
+    margin-top: 25px;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    color: #cccccc;
+    text-shadow: 1px 1px 2px #000;
+  }
+  .ny-timer b {
+    color: #ffffff;
+    font-weight: bold;
+    margin: 0 2px;
+  }
 </style>
 </head>
 <body>
-
-<!-- Видео-фон -->
-<video class="bg-video" autoplay loop muted playsinline>
-  <source src="bhop.mp4" type="video/mp4">
-</video>
 
 <!-- Снег -->
 <div id="snow-container"></div>
@@ -82,34 +79,39 @@
         t.me/PIXELPROJECTCS
       </a>
     </p>
+
+    <div class="ny-timer">
+      до НГ: <b id="t-days">--</b>д <b id="t-hours">--</b>ч <b id="t-mins">--</b>м <b id="t-secs">--</b>с
+    </div>
+
   </div>
 </div>
 
 <script>
-// Снег — генерация с отрицательной задержкой
+// ===== СНЕГ =====
 var snowContainer = document.getElementById('snow-container');
 var snowflakes = 80;
 
 for (var i = 0; i < snowflakes; i++) {
   var snow = document.createElement('div');
   snow.className = 'snow';
-  
+
   var size = Math.random() * 4 + 2;
   snow.style.width = size + 'px';
   snow.style.height = (size * 1.5) + 'px';
   snow.style.left = Math.random() * 100 + '%';
-  
+
   var duration = Math.random() * 6 + 4;
   var delay = Math.random() * -duration;
-  
+
   snow.style.animationDuration = duration + 's';
   snow.style.animationDelay = delay + 's';
   snow.style.opacity = Math.random() * 0.6 + 0.3;
-  
+
   snowContainer.appendChild(snow);
 }
 
-// Копирование
+// ===== КОПИРОВАНИЕ ССЫЛКИ =====
 function copyToClipboard(text) {
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).then(function() {
@@ -137,6 +139,52 @@ function fallbackCopy(text) {
   }
   document.body.removeChild(textArea);
 }
+
+// ===== ТАЙМЕР ДО НОВОГО ГОДА (МСК) =====
+function pad(n) {
+  return n < 10 ? '0' + n : '' + n;
+}
+
+function updateNewYearTimer() {
+  var now = new Date();
+
+  var mskNow = new Date(now.getTime() + (3 * 60 * 60 * 1000));
+  var year = mskNow.getUTCFullYear();
+
+  // 1 января 00:00 МСК = 31 декабря 21:00 UTC
+  var targetUtc = Date.UTC(year + 1, 0, 1, 0, 0, 0) - (3 * 60 * 60 * 1000);
+  var diff = targetUtc - now.getTime();
+
+  var dEl = document.getElementById('t-days');
+  var hEl = document.getElementById('t-hours');
+  var mEl = document.getElementById('t-mins');
+  var sEl = document.getElementById('t-secs');
+
+  if (!dEl) return;
+
+  if (diff <= 0) {
+    dEl.innerHTML = '00';
+    hEl.innerHTML = '00';
+    mEl.innerHTML = '00';
+    sEl.innerHTML = '00';
+    setTimeout(updateNewYearTimer, 1000);
+    return;
+  }
+
+  var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  var mins = Math.floor((diff / (1000 * 60)) % 60);
+  var secs = Math.floor((diff / 1000) % 60);
+
+  dEl.innerHTML = pad(days);
+  hEl.innerHTML = pad(hours);
+  mEl.innerHTML = pad(mins);
+  sEl.innerHTML = pad(secs);
+
+  setTimeout(updateNewYearTimer, 1000);
+}
+
+updateNewYearTimer();
 </script>
 </body>
 </html>
